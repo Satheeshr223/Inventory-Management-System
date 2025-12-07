@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reports</h1>
+
+<form method="post" class="form">
+    <label>Start Date</label>
+    <input type="date" name="start_date">
+
+    <label>End Date</label>
+    <input type="date" name="end_date">
+
+    <button type="submit">Filter</button>
+</form>
+
+<h2>Summary</h2>
+<p><strong>Total Revenue:</strong> ₹ {{ total_revenue }}</p>
+<p><strong>Total Units Sold:</strong> {{ total_units }}</p>
+
+<h2>Top Products (by units sold)</h2>
+{% if top_products %}
+<table>
+    <thead>
+    <tr>
+        <th>Product</th>
+        <th>Units Sold</th>
+        <th>Revenue (₹)</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for name, units_sold, revenue in top_products %}
+        <tr>
+            <td>{{ name }}</td>
+            <td>{{ units_sold }}</td>
+            <td>{{ revenue }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No sales in this period.</p>
+{% endif %}
+
+<h2>Low Stock Products (≤ 5)</h2>
+{% if low_stock_products %}
+<table>
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Stock</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for p in low_stock_products %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.quantity_in_stock }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No low stock products.</p>
+{% endif %}
+{% endblock %}

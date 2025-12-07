@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Record Sale</h1>
+<form method="post" class="form">
+    <label>Product</label>
+    <select name="product_id" required>
+        <option value="">Select a product</option>
+        {% for p in products %}
+        <option value="{{ p.id }}">{{ p.name }} (Stock: {{ p.quantity_in_stock }})</option>
+        {% endfor %}
+    </select>
+
+    <label>Quantity</label>
+    <input type="number" name="quantity" min="1" required>
+
+    <label>Sale Date (optional)</label>
+    <input type="date" name="sale_date">
+
+    <button type="submit">Save</button>
+</form>
+{% endblock %}

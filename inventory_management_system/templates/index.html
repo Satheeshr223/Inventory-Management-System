@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="kpi-grid">
+    <div class="card">
+        <h3>Total Products</h3>
+        <p>{{ total_products }}</p>
+    </div>
+    <div class="card">
+        <h3>Total Sales Revenue</h3>
+        <p>₹ {{ total_sales }}</p>
+    </div>
+    <div class="card">
+        <h3>Total Units Sold</h3>
+        <p>{{ total_units_sold }}</p>
+    </div>
+</div>
+
+<h2>Low Stock Products (≤ 5)</h2>
+{% if low_stock_products %}
+<table>
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price (₹)</th>
+        <th>Stock</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for p in low_stock_products %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.category }}</td>
+            <td>{{ p.price }}</td>
+            <td>{{ p.quantity_in_stock }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No low stock products 🎉</p>
+{% endif %}
+{% endblock %}
